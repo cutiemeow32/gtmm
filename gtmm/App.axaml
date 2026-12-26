@@ -1,5 +1,6 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="using:Avalonia.Markup.Xaml.Converters"
              x:Class="gtmm.App"
              RequestedThemeVariant="Dark">
     <Application.Resources>
@@ -32,6 +33,9 @@
         <SolidColorBrush x:Key="TextSecondary" Color="{StaticResource TextSecondaryColor}"/>
         <SolidColorBrush x:Key="TextTertiary" Color="{StaticResource TextTertiaryColor}"/>
         <SolidColorBrush x:Key="PlayIconBrush" Color="{StaticResource PlayIconColor}"/>
+        <FontFamily x:Key="MaterialSymbolsOutlined">avares://gtmm/Assets#Material Symbols Outlined Regular</FontFamily>
+        <FontFamily x:Key="MaterialSymbolsRounded">avares://gtmm/Assets#Material Symbols Rounded Regular</FontFamily>
+        <FontFamily x:Key="MaterialSymbolsSharp">avares://gtmm/Assets#Material Symbols Sharp Regular</FontFamily>
     </Application.Resources>
 
     <Application.Styles>
