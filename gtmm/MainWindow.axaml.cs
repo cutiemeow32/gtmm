@@ -164,7 +164,7 @@ public partial class MainWindow : Window
             await ReloadAllAsync(_configService.Config.AutoCheckUpdates);
             _ = CheckForManagerUpdateAsync();
             SwitchTab(_activeTab);
-            BuildFilterDropdown(); 
+            BuildFilterDropdown();
         };
     }
 
@@ -1349,14 +1349,15 @@ public partial class MainWindow : Window
         }
     }
 
-    private void OnModCheckboxPressed(object? sender, PointerPressedEventArgs e)
+    private void OnModCheckboxChanged(object? sender, RoutedEventArgs e)
     {
-        if (sender is Border border && border.Tag is ModItem mod)
+        if (sender is CheckBox checkBox && checkBox.Tag is ModItem mod)
         {
             if (_modService.ToggleMod(mod))
             {
                 ApplyFilters();
             }
+            checkBox.IsChecked = mod.Enabled;
         }
     }
 
@@ -1702,6 +1703,18 @@ public partial class MainWindow : Window
             {
                 return;
             }
+            if (CommandLineHelper.DebugPretendInstalled)
+            {
+                YouAreStraightUpLieingToMeStopItPanel.Open();
+                ShowToast("Please stop lieing to me.. :C");
+                return;
+            }
+            bool gameFound = SteamDetectorService.VerifyBepInEx(_configService.Config.GamePath).GameFound;
+            if (!gameFound)
+            {
+                GameNotFoundPanel.Open();
+                return;
+            }
             if (OperatingSystem.IsWindows())
             {
                 Process.Start(new ProcessStartInfo
@@ -1735,11 +1748,11 @@ public partial class MainWindow : Window
                     try
                     {
                         if (Process.Start(new ProcessStartInfo
-                            {
-                                FileName = "xdg-open",
-                                ArgumentList = { "steam://rungameid/1533390" },
-                                UseShellExecute = false
-                            }) == null)
+                        {
+                            FileName = "xdg-open",
+                            ArgumentList = { "steam://rungameid/1533390" },
+                            UseShellExecute = false
+                        }) == null)
                         {
                             throw new InvalidOperationException("The game link did not open.");
                         }
@@ -1824,5 +1837,15 @@ public partial class MainWindow : Window
         {
             ShowToast($"Could not open folder: {ex.Message}", true);
         }
+    }
+
+    private void StopPleaseBtn_Click(object? sender, RoutedEventArgs e)
+    {
+        YouAreStraightUpLieingToMeStopItPanel.Close();
+    }
+
+    private void GameNotFoundOkBtn_Click(object? sender, RoutedEventArgs e)
+    {
+        GameNotFoundPanel.Close();
     }
 }
