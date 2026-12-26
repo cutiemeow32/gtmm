@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="gtmm.Installer/gtmm.Installer.csproj" />
+  <Project Path="gtmm/gtmm.csproj" />
+</Solution>
