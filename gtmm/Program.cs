@@ -16,6 +16,35 @@ class Program
             for (int i = 0; i < args.Length; i++)
             {
                 string arg = args[i];
+                if (arg == "--lie-about-being-installed-debug-only-do-not-use")
+                {
+                    CommandLineHelper.DebugPretendInstalled = true;
+                }
+                if (arg == "--lie-about-mod-being-installed-debug-only-do-not-use")
+                {
+                    // It should be IMMEDIATELY obvious these paths aren't real!
+                    // After all, /dev/null isn't a folder on UNIX-like systems and Windows systems need a drive letter.
+                    // - CutieMeow
+                    CommandLineHelper.DebugFakeMods.AddRange([new()
+                        {
+                            Enabled = true,
+                            HasUpdate = false,
+                            Name = "Debug Fake Mod",
+                            NewVersion = "v1.0.0",
+                            Path = "/dev/null/fake-mod-no-update",
+                            IsFakeMod = true,
+                        },
+                        new() {
+                            Enabled = true,
+                            HasUpdate = true,
+                            Name = "Debug Fake Mod (With Update)",
+                            NewVersion = "v1.0.0",
+                            Path = "/dev/null/fake-mod-with-update",
+                            IsFakeMod = true,
+                            Version = "v2.0.0",
+                        }
+                     ]);
+                }
                 if (arg == "--apply-update")
                 {
                     if (i + 2 >= args.Length || !int.TryParse(args[i + 1], out int parentPid))

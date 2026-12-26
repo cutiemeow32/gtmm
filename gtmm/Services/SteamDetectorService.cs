@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
@@ -334,6 +336,36 @@ public static class SteamDetectorService
 
     public static BepInExStatus VerifyBepInEx(string? gameDir = null)
     {
+        // I love debug features :3
+        // - CutieMeow
+        if (CommandLineHelper.DebugPretendInstalled)
+        {
+            var output = new BepInExStatus
+            {
+                GameFound = true,
+                GamePath = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? Environment.CurrentDirectory, "FakeBepInEx"),
+                HasPlugins = true,
+                HasCore = true,
+                IsBepInExValid = true,
+                PluginsPath = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? Environment.CurrentDirectory, "FakeBepInExPlugins"),
+                CorePath = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? Environment.CurrentDirectory, "FakeBepInExCore"),
+                MissingItems = [],
+                Reason = "Debug mode"
+            };
+            if (!Directory.Exists(output.GamePath))
+            {
+                Directory.CreateDirectory(output.GamePath);
+            }
+            if (!Directory.Exists(output.PluginsPath))
+            {
+                Directory.CreateDirectory(output.PluginsPath);
+            }
+            if (!Directory.Exists(output.CorePath))
+            {
+                Directory.CreateDirectory(output.CorePath);
+            }
+            return output;
+        }
         if (string.IsNullOrWhiteSpace(gameDir))
         {
             gameDir = FindGameDirectory();

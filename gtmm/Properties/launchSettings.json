@@ -1,0 +1,15 @@
+{
+  "profiles": {
+    "gtmm": {
+      "commandName": "Project"
+    },
+    "Lieing Edition :3": {
+      "commandName": "Project",
+      "commandLineArgs": "--lie-about-being-installed-debug-only-do-not-use --lie-about-mod-being-installed-debug-only-do-not-use"
+    },
+    "Lieing Edition but with No Mods >:3": {
+      "commandName": "Project",
+      "commandLineArgs": "--lie-about-being-installed-debug-only-do-not-use"
+    }
+  }
+}

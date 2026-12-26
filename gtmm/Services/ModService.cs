@@ -23,7 +23,10 @@ public class ModService
     public List<ModItem> LoadInstalledMods(string modsDir, List<RepoModItem>? repoMods = null)
     {
         var list = new List<ModItem>();
-        if (!Directory.Exists(modsDir)) return list;
+        // I love fake mods >:3
+        // - CutieMeow
+        list.AddRange(CommandLineHelper.DebugFakeMods);
+        if (!Directory.Exists(modsDir)) return [.. list.OrderBy(m => m.Name)]; // We need this here too for the fake mods -CutieMeow
 
         foreach (string directory in Directory.GetDirectories(modsDir, "*", SearchOption.TopDirectoryOnly))
         {
@@ -72,11 +75,18 @@ public class ModService
             });
         }
 
-        return list.OrderBy(m => m.Name).ToList();
+        return [.. list.OrderBy(m => m.Name)];
     }
 
     public bool ToggleMod(ModItem mod)
     {
+        // Hehe :3
+        // - CutieMeow
+        if (mod.IsFakeMod)
+        {
+            mod.Enabled = !mod.Enabled;
+            return true;
+        }
         try
         {
             if (Directory.Exists(mod.Path))
@@ -120,6 +130,13 @@ public class ModService
 
     public bool DeleteMod(ModItem mod)
     {
+        // HOORAY for Fake mods
+        // - CutieMeow
+        if (mod.IsFakeMod)
+        {
+            CommandLineHelper.DebugFakeMods.Remove(mod);
+            return true;
+        }
         try
         {
             if (Directory.Exists(mod.Path))

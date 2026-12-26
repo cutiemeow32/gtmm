@@ -54,6 +54,7 @@ public class ModItem : INotifyPropertyChanged
     private bool _enabled = true;
     private bool _hasUpdate = false;
     private string _newVersion = "";
+    private bool _isFakeMod = false;
 
     public string Name
     {
@@ -90,7 +91,11 @@ public class ModItem : INotifyPropertyChanged
         get => _newVersion;
         set => SetField(ref _newVersion, value);
     }
-
+    public bool IsFakeMod
+    {
+        get => _isFakeMod;
+        set => SetField(ref _isFakeMod, value);
+    }
     public event PropertyChangedEventHandler? PropertyChanged;
 
     protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)

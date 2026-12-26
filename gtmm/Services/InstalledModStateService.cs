@@ -73,6 +73,12 @@ public static class InstalledModStateService
 
         foreach (var mod in installedMods)
         {
+            // You love debugging! I love debugging! We all love debugging!
+            //  - CutieMeow
+            if (mod.IsFakeMod)
+            {
+                continue;
+            }
             string realVersion = (mod.Version ?? "").Trim();
             realVersions[mod] = realVersion;
             mod.HasUpdate = false;
